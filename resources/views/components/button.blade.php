@@ -49,7 +49,7 @@
         @endif
     </a>
 @else
-    <button type="button" {{ $attributes->class($class) }} @disabled($disabled)>
+    <button {{ $attributes->merge(['type' => 'button'])->class($class) }} @disabled($disabled)>
         @if ($icon)
             @svg($icon, $iconSize)
         @endif

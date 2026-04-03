@@ -25,9 +25,12 @@
             </a>
         </li>
         <li>
-            <a href="#" class="flex items-center px-3 py-2 rounded-xl corner-squircle hover:bg-zinc-100">
-                <x-heroicon-o-arrow-left-on-rectangle class="size-4 mr-2" />Logout
-            </a>
+            <form method="POST" action="{{ route('logout') }}">
+                @csrf
+                <button type="submit" class="flex items-center w-full px-3 py-2 rounded-xl corner-squircle hover:bg-zinc-100 cursor-pointer">
+                    <x-heroicon-o-arrow-left-on-rectangle class="size-4 mr-2" />Logout
+                </button>
+            </form>
         </li>
         <li
             class="flex items-center justify-between px-3 py-2 border-t border-t-zinc-100 mt-1"
