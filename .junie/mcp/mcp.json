@@ -1,0 +1,11 @@
+{
+    "mcpServers": {
+        "laravel-boost": {
+            "command": "/Users/jesperkristiansen/Library/Application Support/Herd/bin/php84",
+            "args": [
+                "/Users/jesperkristiansen/Sites/nomilk-hub/artisan",
+                "boost:mcp"
+            ]
+        }
+    }
+}

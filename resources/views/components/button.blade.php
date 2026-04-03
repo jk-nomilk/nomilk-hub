@@ -1,0 +1,61 @@
+@props([
+    'href' => null,
+    'icon' => null,
+    'iconTrailing' => null,
+    'disabled' => false,
+    'size' => 'default',
+    'variant' => 'default',
+])
+@php
+    $iconOnly = $slot->isEmpty();
+    $sizeClass = match ($size) {
+        'xs' => $iconOnly ? 'size-6 text-xs' : 'h-6 text-xs px-3',
+        'sm' => $iconOnly ? 'size-8 text-sm' : 'h-8 text-sm px-4',
+        default => $iconOnly ? 'size-10 text-sm' : 'h-10 text-sm px-5',
+    };
+
+    $variantClass = match ($variant) {
+        'danger' => 'bg-rose-600 hover:bg-rose-700 [:where(&)]:text-white',
+        'success' => 'bg-emerald-600 hover:bg-emerald-700 [:where(&)]:text-white',
+        'primary' => 'bg-content-strong hover:bg-content-strong/80 [:where(&)]:text-surface',
+        'filled' => 'bg-content/10 hover:bg-content/20 [:where(&)]:text-content',
+        'ghost' => 'hover:bg-content/10 [:where(&)]:text-content',
+        default => 'border border-border border-b-border-strong bg-surface-raised hover:bg-surface-tint [:where(&)]:text-content shadow-xs shadow-slate-950/5 dark:shadow-none',
+    };
+
+    $iconSize = match ($size) {
+        'xs' => $iconOnly ? '[:where(&)]:size-3.5' : '[:where(&)]:size-3',
+        'sm' => $iconOnly ? '[:where(&)]:size-4' : '[:where(&)]:size-3.5',
+        default => $iconOnly ? '[:where(&)]:size-5' : '[:where(&)]:size-4',
+    };
+
+    $base = 'inline-flex items-center justify-center gap-2 font-medium whitespace-nowrap rounded-xl corner-squircle cursor-pointer disabled:opacity-75 disabled:cursor-default disabled:pointer-events-none';
+    $disabledClass = $disabled ? 'opacity-75 cursor-default pointer-events-none' : '';
+    $class = "$base $sizeClass $variantClass $disabledClass";
+@endphp
+
+@if ($href)
+    <a
+        href="{{ $disabled ? null : $href }}"
+        aria-disabled="{{ $disabled ? 'true' : 'false' }}"
+        {{ $attributes->class($class) }}
+    >
+        @if ($icon)
+            @svg($icon, $iconSize)
+        @endif
+        {{ $slot }}
+        @if ($iconTrailing)
+            @svg($iconTrailing, $iconSize)
+        @endif
+    </a>
+@else
+    <button type="button" {{ $attributes->class($class) }} @disabled($disabled)>
+        @if ($icon)
+            @svg($icon, $iconSize)
+        @endif
+        {{ $slot }}
+        @if ($iconTrailing)
+            @svg($iconTrailing, $iconSize)
+        @endif
+    </button>
+@endif

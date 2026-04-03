@@ -1,0 +1,38 @@
+@import 'tailwindcss';
+@import "@toolwind/anchors";
+@plugin "@toolwind/corner-shape";
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+@theme {
+    --font-sans: 'Inter', 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-mono: 'Fira Code', ui-monospace, monospace;
+
+    --text-2xs: 0.625rem;
+
+    --color-background: var(--color-slate-50);
+    --color-surface: var(--color-white);
+    --color-surface-raised: var(--color-white);
+    --color-surface-tint: var(--color-slate-100);
+    --color-content: var(--color-slate-800);
+    --color-content-strong: var(--color-slate-900);
+    --color-border: color-mix(in oklab, var(--color-content) 12%, transparent);
+    --color-border-strong: color-mix(in oklab, var(--color-content) 20%, transparent);
+}
+
+.dark {
+    --color-background: var(--color-slate-950);
+    --color-surface: var(--color-slate-900);
+    --color-surface-raised: var(--color-slate-800);
+    --color-surface-tint: var(--color-slate-700);
+    --color-content: var(--color-slate-200);
+    --color-content-strong: var(--color-white);
+}
+
+[x-cloak] {
+    display: none;
+}

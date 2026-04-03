@@ -1,0 +1,1 @@
+<x-inputs.text type="number" {{ $attributes }} />
