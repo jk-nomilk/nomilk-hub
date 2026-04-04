@@ -4,33 +4,24 @@
         <h1 class="text-xl font-semibold text-content">Sign in to your account</h1>
     </div>
 
-    <form wire:submit="login" class="bg-white border border-zinc-200 rounded-2xl corner-squircle shadow-sm p-6 space-y-4">
-        <div>
-            <x-inputs.text
-                wire:model="email"
-                label="Email"
-                type="email"
-                name="email"
-                autocomplete="email"
-                autofocus
-            />
-            @error('email')
-                <p class="mt-1.5 text-sm text-rose-600">{{ $message }}</p>
-            @enderror
-        </div>
+    <form wire:submit="login" @keydown.enter.prevent="$wire.login()" class="bg-white border border-zinc-200 rounded-2xl corner-squircle shadow-sm p-6 space-y-4">
+        <x-inputs.text
+            wire:model.live="email"
+            label="Email"
+            type="email"
+            name="email"
+            autocomplete="email"
+            autofocus
+            :error="$errors->first('email')"
+        />
 
-        <div>
-            <x-inputs.text
-                wire:model="password"
-                label="Password"
-                type="password"
-                name="password"
-                autocomplete="current-password"
-            />
-            @error('password')
-                <p class="mt-1.5 text-sm text-rose-600">{{ $message }}</p>
-            @enderror
-        </div>
+        <x-inputs.password
+            wire:model.live="password"
+            label="Password"
+            name="password"
+            autocomplete="current-password"
+            :error="$errors->first('password')"
+        />
 
         <div class="flex items-center gap-x-2">
             <input

@@ -27,6 +27,14 @@ Route::middleware('auth')->group(function () {
         return view('recipes.index');
     })->name('recipes.index');
 
+    Route::get('/maintenance', function () {
+        return view('maintenance');
+    })->name('maintenance');
+
+    Route::get('/customers', function () {
+        return view('customers');
+    })->name('customers');
+
     Route::get('/settings', function () {
         return view('settings');
     })->name('settings');
@@ -38,6 +46,10 @@ Route::middleware('auth')->group(function () {
     Route::get('/account', function () {
         return view('account');
     })->name('account');
+
+    Route::get('/account/security', function () {
+        return view('account-security');
+    })->name('account.security');
 });
 
 require __DIR__.'/auth.php';

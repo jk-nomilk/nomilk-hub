@@ -11,36 +11,13 @@
                 </button>
             </x-slot:trigger>
             <ul class="font-medium space-y-0.5">
-                <li>
-                    <a href="#" class="flex items-center px-3 py-2 rounded-xl corner-squircle hover:bg-zinc-100">
-                        <x-heroicon-o-home class="size-4 mr-2" />Dashboard
-                    </a>
-                </li>
-                <li>
-                    <a href="#" class="flex items-center px-3 py-2 rounded-xl corner-squircle hover:bg-zinc-100 bg-zinc-100">
-                        <x-heroicon-o-server-stack class="size-4 mr-2" />Sites
-                    </a>
-                </li>
-                <li>
-                    <a href="#" class="flex items-center px-3 py-2 rounded-xl corner-squircle hover:bg-zinc-100">
-                        <x-heroicon-o-command-line class="size-4 mr-2" />Recipes
-                    </a>
-                </li>
-                <li>
-                    <a href="#" class="flex items-center px-3 py-2 rounded-xl corner-squircle hover:bg-zinc-100">
-                        <x-heroicon-o-wrench-screwdriver class="size-4 mr-2" />Maintenance
-                    </a>
-                </li>
-                <li>
-                    <a href="#" class="flex items-center px-3 py-2 rounded-xl corner-squircle hover:bg-zinc-100">
-                        <x-heroicon-o-users class="size-4 mr-2" />Customers
-                    </a>
-                </li>
-                <li>
-                    <a href="#" class="flex items-center px-3 py-2 rounded-xl corner-squircle hover:bg-zinc-100">
-                        <x-heroicon-o-cog-6-tooth class="size-4 mr-2" />Setting
-                    </a>
-                </li>
+                @foreach ($navItems as $item)
+                    <li>
+                        <a href="{{ route($item['route']) }}" wire:navigate class="flex items-center px-3 py-2 rounded-xl corner-squircle hover:bg-zinc-100 {{ request()->routeIs($item['route']) ? 'bg-zinc-100' : '' }}">
+                            @svg($item['icon'], 'size-4 mr-2') {{ $item['label'] }}
+                        </a>
+                    </li>
+                @endforeach
             </ul>
         </x-dropdown>
     </div>

@@ -13,7 +13,7 @@
             @endif
         </div>
     @endif
-    <div class="divide-y divide-zinc-100 [&>*]:px-6 [&>*]:py-5">
+    <div class="[&>*]:px-6 [&>*]:py-5">
         {{ $slot }}
     </div>
 </div>

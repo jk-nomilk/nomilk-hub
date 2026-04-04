@@ -24,15 +24,16 @@
     <x-sections.header />
     <main class="bg-zinc-50 border border-zinc-200 rounded-2xl corner-squircle overflow-hidden">
         <div class="h-full overflow-auto p-6">
-            <div class="container mx-auto">
+            <div class="container mx-auto mt-8">
                 <div class="flex gap-12">
-                    <div class="w-72 p-8 bg-white"></div>
-                    <div class="flex-1">{{ $slot }}</div>
-                    <div class="w-72 p-8 bg-white"></div>
+                    <div class="w-72">{{ $left ?? '' }}</div>
+                    <div class="flex-1 mt-12">{{ $slot }}</div>
+                    <div class="w-72"></div>
                 </div>
             </div>
         </div>
     </main>
+    <x-toast />
     @livewireScripts
 </body>
 </html>

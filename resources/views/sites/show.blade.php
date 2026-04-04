@@ -6,7 +6,7 @@
 {{--            <h2 class="font-medium text-xl text-900 mb-4">Overview</h2>--}}
 {{--            <div>Test</div>--}}
 
-            <div class="container mx-auto">
+            <div class="container mx-auto mt-12">
                 <div>
                     <h2 class="font-medium text-2xl text-900 mb-6">Settings</h2>
                 </div>
