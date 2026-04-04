@@ -21,7 +21,7 @@
 {{--    <div class="flex fixed top-0 left-0 h-1 w-140 bg-emerald-600 rounded-r transition-all -mt-px">--}}
 {{--        <div class="w-30 h-[200%] bg-emerald-600 rounded blur absolute -top-1 -right-2 origin-bottom-right rotate-3 opacity-80"></div>--}}
 {{--    </div>--}}
-    <x-sections.header />
+    <x-sections.header :breadcrumbs="$breadcrumbs ?? []" />
     <main class="bg-zinc-50 border border-zinc-200 rounded-2xl corner-squircle overflow-hidden">
         <div class="h-full overflow-auto p-6">
             <div class="container mx-auto mt-8">

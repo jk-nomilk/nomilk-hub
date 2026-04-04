@@ -1,4 +1,7 @@
-<x-layouts.app>
+<x-layouts.app :breadcrumbs="[
+    \App\Support\Breadcrumbs::navSegment($navItems, 'sites.index'),
+    ['label' => 'New Site', 'url' => route('sites.create'), 'icon' => null, 'icon_color' => 'zinc-400', 'siblings' => null],
+]">
 @push('subnav')
     <x-subnavs.top-level />
 @endpush

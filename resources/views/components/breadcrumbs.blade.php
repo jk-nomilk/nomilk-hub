@@ -1,78 +1,68 @@
+@props(['segments' => []])
+
 <div class="flex items-center gap-x-3">
-    <div class="flex">
-        <a href="#" class="flex items-center gap-x-2 font-medium text-zinc-500 hover:bg-zinc-100 p-1 pr-2 rounded-xl corner-squircle cursor-pointer">
-            <div class="flex items-center justify-center size-6 bg-orange-600 text-white text-xs rounded-xl corner-squircle"><x-heroicon-o-server-stack class="size-3.5" /></div>
-            <span>Sites</span>
-        </a>
-        <x-dropdown size="lg">
-            <x-slot:trigger>
-                <button type="button" class="hover:bg-zinc-100 p-1 rounded-xl corner-squircle cursor-pointer" :class="{ 'bg-zinc-100': open }">
-                    <x-heroicon-c-chevron-up-down class="size-4 text-zinc-500" />
-                </button>
-            </x-slot:trigger>
-            <ul class="font-medium space-y-0.5">
-                @foreach ($navItems as $item)
-                    <li>
-                        <a href="{{ route($item['route']) }}" wire:navigate class="flex items-center px-3 py-2 rounded-xl corner-squircle hover:bg-zinc-100 {{ request()->routeIs($item['route']) ? 'bg-zinc-100' : '' }}">
-                            @svg($item['icon'], 'size-4 mr-2') {{ $item['label'] }}
-                        </a>
-                    </li>
-                @endforeach
-            </ul>
-        </x-dropdown>
-    </div>
-    {{--            <x-heroicon-o-chevron-right class="size-3 text-zinc-500 -ml-1.5" />--}}
-    <x-heroicon-o-slash class="size-3.5 text-zinc-500 -ml-1.5" />
-    <div class="flex">
-        <a href="#" class="flex items-center gap-x-2 font-medium hover:bg-zinc-100 p-1 pr-2 rounded-xl corner-squircle cursor-pointer" type="button">
-            <div class="flex items-center justify-center size-6 bg-sky-600 text-white text-xs rounded-xl corner-squircle">F</div>
-            <span>fredslund.dk</span>
-        </a>
-        <x-dropdown size="lg">
-            <x-slot:trigger>
-                <button type="button" class="hover:bg-zinc-100 p-1 rounded-xl corner-squircle cursor-pointer" :class="{ 'bg-zinc-100': open }">
-                    <x-heroicon-c-chevron-up-down class="size-4 text-zinc-500" />
-                </button>
-            </x-slot:trigger>
-            <input class="w-full border-b border-zinc-200 mb-1 px-4 py-2" placeholder="Search" />
-            @php
-                $sites = [
-                    ['label' => 'fredslund.dk',     'color' => 'sky-600'],
-                    ['label' => 'pley.gg',          'color' => 'orange-600'],
-                    ['label' => 'my-site.dev',      'color' => 'lime-600'],
-                    ['label' => 'awesome-site.dk',  'color' => 'purple-600'],
-                    ['label' => 'devhub.io',        'color' => 'rose-600'],
-                    ['label' => 'codeforge.dev',    'color' => 'blue-700'],
-                    ['label' => 'buildstack.app',   'color' => 'purple-600'],
-                    ['label' => 'frontendlab.com',  'color' => 'green-700'],
-                    ['label' => 'apiworkshop.dev',  'color' => 'indigo-600'],
-                    ['label' => 'pixelpipeline.io', 'color' => 'pink-600'],
-                    ['label' => 'bytecraft.dev',    'color' => 'yellow-800'],
-                    ['label' => 'stacksmith.com',   'color' => 'sky-700'],
-                    ['label' => 'devloom.io',       'color' => 'fuchsia-600'],
-                    ['label' => 'codemint.dev',     'color' => 'lime-700'],
-                    ['label' => 'scriptwell.com',   'color' => 'violet-600'],
-                    ['label' => 'hackforge.io',     'color' => 'emerald-700'],
-                    ['label' => 'techfoundry.dev',  'color' => 'orange-700'],
-                    ['label' => 'modulrhub.com',    'color' => 'cyan-700'],
-                    ['label' => 'bitworks.dev',     'color' => 'rose-700'],
-                    ['label' => 'compilezone.io',   'color' => 'blue-800'],
-                ];
-            @endphp
-            <ul class="font-medium max-h-54 overflow-auto">
-                @foreach ($sites as $site)
-                    <li style="--color: var(--color-{{ $site['color'] }})">
-                        <a href="#" class="flex items-center px-3 py-2 rounded-xl corner-squircle hover:bg-zinc-100">
-                            <div class="flex items-center justify-center size-4 bg-(--color) text-white text-2xs rounded-xl corner-squircle mr-2">{{ ucfirst($site['label'][0]) }}</div>{{ $site['label'] }}
-                        </a>
-                    </li>
-                @endforeach
-            </ul>
-            <div class="border-t border-zinc-200 pt-1 mt-1">
-                <a href="{{ route('sites.create') }}" class="flex items-center px-3 py-2 rounded-xl corner-squircle hover:bg-emerald-50 text-emerald-600">
-                    <x-heroicon-o-plus class="size-4 rounded-xl corner-squircle font-medium border border-emerald-600 mr-2" />New site
-                </a>
-            </div>
-        </x-dropdown>
-    </div>
+    @foreach ($segments as $i => $segment)
+        @if ($i > 0)
+            <x-heroicon-o-slash class="size-3.5 text-zinc-500 -ml-1.5" />
+        @endif
+        <div class="flex">
+            <a href="{{ $segment['url'] }}" wire:navigate class="flex items-center gap-x-2 font-medium text-zinc-500 hover:bg-zinc-100 p-1 pr-2 rounded-xl corner-squircle cursor-pointer">
+                @if (!empty($segment['icon']))
+                    <div class="flex items-center justify-center size-6 text-white text-xs rounded-xl corner-squircle shrink-0" style="background-color: var(--color-{{ $segment['icon_color'] ?? 'zinc-600' }})">
+                        @svg($segment['icon'], 'size-3.5')
+                    </div>
+                @elseif (!empty($segment['icon_color']))
+                    <div class="flex items-center justify-center size-6 text-white text-xs rounded-xl corner-squircle shrink-0" style="background-color: var(--color-{{ $segment['icon_color'] }})">
+                        {{ strtoupper(substr($segment['label'], 0, 1)) }}
+                    </div>
+                @endif
+                <span>{{ $segment['label'] }}</span>
+            </a>
+
+            @if (!empty($segment['siblings']))
+                <x-dropdown size="lg">
+                    <x-slot:trigger>
+                        <button type="button" class="hover:bg-zinc-100 p-1 rounded-xl corner-squircle cursor-pointer" :class="{ 'bg-zinc-100': open }">
+                            <x-heroicon-c-chevron-up-down class="size-4 text-zinc-500" />
+                        </button>
+                    </x-slot:trigger>
+
+                    @if (!empty($segment['searchable']))
+                        <div x-data="{ search: '' }">
+                            <input x-model="search" class="w-full border-b border-zinc-200 mb-1 px-4 py-2 outline-none text-sm" placeholder="Search" />
+                            <ul class="font-medium max-h-54 overflow-auto">
+                                @foreach ($segment['siblings'] as $sibling)
+                                    <li x-show="!search || '{{ strtolower($sibling['label']) }}'.includes(search.toLowerCase())">
+                                        <a href="{{ $sibling['url'] }}" wire:navigate class="flex items-center px-3 py-2 rounded-xl corner-squircle hover:bg-zinc-100 {{ $sibling['active'] ? 'bg-zinc-100' : '' }}">
+                                            <div class="flex items-center justify-center size-4 text-white text-2xs rounded-xl corner-squircle mr-2 shrink-0" style="background-color: var(--color-{{ $sibling['icon_color'] ?? 'zinc-600' }})">
+                                                {{ strtoupper(substr($sibling['label'], 0, 1)) }}
+                                            </div>
+                                            {{ $sibling['label'] }}
+                                        </a>
+                                    </li>
+                                @endforeach
+                            </ul>
+                            @if (!empty($segment['siblings_footer']))
+                                <div class="border-t border-zinc-200 pt-1 mt-1">
+                                    <a href="{{ route($segment['siblings_footer']) }}" wire:navigate class="flex items-center px-3 py-2 rounded-xl corner-squircle hover:bg-emerald-50 text-emerald-600">
+                                        <x-heroicon-o-plus class="size-4 border border-emerald-600 rounded-xl corner-squircle mr-2" />New site
+                                    </a>
+                                </div>
+                            @endif
+                        </div>
+                    @else
+                        <ul class="font-medium space-y-0.5">
+                            @foreach ($segment['siblings'] as $sibling)
+                                <li>
+                                    <a href="{{ $sibling['url'] }}" wire:navigate class="flex items-center px-3 py-2 rounded-xl corner-squircle hover:bg-zinc-100 {{ $sibling['active'] ? 'bg-zinc-100' : '' }}">
+                                        @svg($sibling['icon'], 'size-4 mr-2') {{ $sibling['label'] }}
+                                    </a>
+                                </li>
+                            @endforeach
+                        </ul>
+                    @endif
+                </x-dropdown>
+            @endif
+        </div>
+    @endforeach
 </div>
