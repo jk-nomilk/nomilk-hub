@@ -20,13 +20,15 @@
             :initials="strtoupper(substr(Auth::user()->name, 0, 1))"
             :removable="! $avatar && (bool) Auth::user()->avatar"
             accept="image/*"
-            instruction="Select an avatar"
+            instruction="Personalise your account with a photo. JPG or PNG, max 2MB."
         />
 
-        <x-inputs.text wire:model="name" label="Name" name="name" autocomplete="name" layout="inline" instruction="Your full name" :error="$errors->first('name')" />
+        <x-inputs.text wire:model="name" label="Name" name="name" autocomplete="name" layout="inline" instruction="Your full name as it will appear across the app." :error="$errors->first('name')" />
 
-        <x-inputs.text wire:model="email" label="Email" type="email" name="email" autocomplete="email" layout="inline" instruction="Your email address" :error="$errors->first('email')" />
+        <x-inputs.text wire:model="email" label="Email" type="email" name="email" autocomplete="email" layout="inline" instruction="Used for login and account notifications." :error="$errors->first('email')" />
 
-        <x-form-actions :alwaysShow="(bool) $avatar" resetAction="$wire.clearForm()" />
+        <x-slot:footer>
+            <x-form-actions :alwaysShow="(bool) $avatar" resetAction="$wire.clearForm()" />
+        </x-slot:footer>
     </x-form-section>
 </div>

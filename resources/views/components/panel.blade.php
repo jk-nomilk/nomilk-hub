@@ -1,6 +1,7 @@
 @props([
-    'span' => 1,
-    'heading' => null
+    'span'    => 1,
+    'heading' => null,
+    'padding' => true,
 ])
 @php
     $spanClass = match ((int)$span) {
@@ -9,7 +10,10 @@
         2 => 'col-span-2',
         default => 'col-span-1',
     };
-    $class = "$spanClass border border-zinc-200 border-b-zinc-300 bg-surface rounded-2xl shadow-xs shadow-zinc-950/5 corner-squircle p-6";
+    $class = "$spanClass border border-border [:where(&)]:border-b-border-strong [:where(&)]:bg-surface rounded-2xl shadow-xs shadow-zinc-950/5 corner-squircle";
+    if ($padding) {
+        $class .= ' p-6';
+    }
 @endphp
 <div {{ $attributes->class($class) }}>
     <div class="flex items-start justify-between">

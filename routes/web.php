@@ -11,17 +11,20 @@ Route::middleware('auth')->group(function () {
         return view('sites.create');
     })->name('sites.create');
 
-    Route::get('/sites/site-a', function () {
-        return view('sites.show');
-    })->name('sites.show');
-
     Route::get('/sites', function () {
         return view('sites.index');
     })->name('sites.index');
 
-    Route::get('/sites/{site}', function (string $site) {
-        return view('sites.show', ['site' => $site]);
-    })->name('sites.show');
+    Route::prefix('/sites/{site}')->name('sites.')->group(function () {
+        Route::get('/', fn (string $site) => view('sites.show', compact('site')))->name('show');
+        Route::get('/deployments', fn (string $site) => view('sites.deployments', compact('site')))->name('deployments');
+        Route::get('/logs', fn (string $site) => view('sites.logs', compact('site')))->name('logs');
+        Route::get('/backups', fn (string $site) => view('sites.backups', compact('site')))->name('backups');
+        Route::get('/domains', fn (string $site) => view('sites.domains', compact('site')))->name('domains');
+        Route::get('/observers', fn (string $site) => view('sites.observers', compact('site')))->name('observers');
+        Route::get('/maintenance', fn (string $site) => view('sites.maintenance', compact('site')))->name('site-maintenance');
+        Route::get('/settings', fn (string $site) => view('sites.settings', compact('site')))->name('site-settings');
+    });
 
     Route::get('/recipes', function () {
         return view('recipes.index');
@@ -50,6 +53,10 @@ Route::middleware('auth')->group(function () {
     Route::get('/account/security', function () {
         return view('account-security');
     })->name('account.security');
+
+    Route::get('/account/notifications', function () {
+        return view('account-notifications');
+    })->name('account.notifications');
 });
 
 require __DIR__.'/auth.php';

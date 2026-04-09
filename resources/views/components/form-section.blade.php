@@ -2,7 +2,8 @@
     'heading'     => null,
     'description' => null,
 ])
-<div class="border border-border bg-surface rounded-2xl corner-squircle shadow-xs shadow-slate-950/5 overflow-hidden">
+
+<x-panel :padding="false" class="overflow-hidden dbg-zinc-50">
     @if ($heading || $description)
         <div class="px-6 py-5 border-b border-border">
             @if ($heading)
@@ -13,7 +14,10 @@
             @endif
         </div>
     @endif
-    <div class="[&>*]:px-6 [&>*]:py-5">
+    <div class="[&>*]:px-6 [&>*]:py-5 divide-y divide-border">
         {{ $slot }}
     </div>
-</div>
+    @if (isset($footer) && $footer->isNotEmpty())
+        {{ $footer }}
+    @endif
+</x-panel>

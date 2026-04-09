@@ -1,6 +1,8 @@
 @props([
     'label'             => null,
     'instruction'       => null,
+    'layout'            => 'stacked',
+    'error'             => null,
     'options'           => [],
     'placeholder'       => 'Select an option',
     'icon'              => null,
@@ -8,7 +10,6 @@
     'search'            => false,
     'searchPlaceholder' => 'Search...',
     'allowNull'         => false,
-    'layout'            => 'stacked',
 ])
 
 @php
@@ -17,7 +18,7 @@
     $defaultClass = $icon ? '' : 'px-5';
 @endphp
 
-<x-inputs.wrapper :label="$label" :instruction="$instruction" :layout="$layout">
+<x-inputs.wrapper :label="$label" :instruction="$instruction" :layout="$layout" :error="$error" :required="$attributes->has('required')" :name="$attributes->get('name')">
     <div
         x-data="{
             open: false,
@@ -64,8 +65,9 @@
 
             <button
                 type="button"
+                id="{{ $attributes->get('name') }}"
                 style="anchor-name: {{ $anchorName }}"
-                class="flex flex-wrap items-center gap-1.5 min-h-12 w-full pe-12 py-2 border [:where(&)]:border-border [:where(&)]:border-b-border-strong [:where(&)]:bg-surface-raised text-content shadow-xs shadow-slate-950/5 rounded-xl corner-squircle cursor-pointer {{ $icon ? 'ps-12' : '' }}"
+                class="flex flex-wrap items-center gap-1.5 min-h-10 w-full pe-10 py-2 border [:where(&)]:border-border [:where(&)]:border-b-border-strong [:where(&)]:bg-surface-raised text-content text-sm shadow-xs shadow-slate-950/5 rounded-xl corner-squircle cursor-pointer focus:outline-4 focus:outline-emerald-600/15 focus:border-emerald-600 focus:bg-emerald-600/5 {{ $icon ? 'ps-10' : '' }}"
                 :class="[
                     (multiple && selected.length > 0) ? '{{ $chipsClass }}' : '{{ $defaultClass }}',
                     open ? 'bg-emerald-600/5 outline-4 outline-emerald-600/15 border-emerald-600' : '',
@@ -141,7 +143,7 @@
                     <template x-for="[value, label] in filteredOptions" :key="value">
                         <button
                             type="button"
-                            class="w-full font-medium text-sm text-left text-content py-2 px-4 hover:bg-content/5 rounded-xl corner-squircle cursor-pointer flex items-center justify-between gap-2"
+                            class="w-full font-medium text-sm text-left text-content py-2 px-4 hover:bg-content/5 focus:bg-emerald-600/5 focus:outline-none focus:ring-2 focus:ring-emerald-600/20 rounded-xl corner-squircle cursor-pointer flex items-center justify-between gap-2"
                             :class="{ 'bg-content/5': isSelected(value) }"
                             @click="toggle(value)"
                         >

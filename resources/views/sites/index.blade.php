@@ -39,7 +39,7 @@
             @foreach($sites as $site)
                 @php $status = $statusConfig[$site['status']]; @endphp
                 <li>
-                    <a href="{{ route('sites.show') }}" class="flex items-center gap-4 px-6 py-4 hover:bg-zinc-50 transition-colors group">
+                    <a href="{{ route('sites.show', $site['label']) }}" class="flex items-center gap-4 px-6 py-4 hover:bg-zinc-50 transition-colors group">
                         {{-- Avatar --}}
                         <div class="flex items-center justify-center size-9 rounded-xl corner-squircle bg-{{ $site['color'] }} text-white font-medium text-sm shrink-0">
                             {{ strtoupper($site['label'][0]) }}

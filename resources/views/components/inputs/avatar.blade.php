@@ -22,7 +22,7 @@
             <x-button type="button" @click="$refs.fileInput.click()">Choose image</x-button>
         </div>
         @if ($removable)
-            <x-button variant="danger" wire:click="removeAvatar" loadingTarget="removeAvatar" icon="heroicon-o-trash" />
+            <x-button variant="danger-text" wire:click="removeAvatar" loadingTarget="removeAvatar" icon="heroicon-o-trash" />
         @endif
     </div>
 </x-inputs.wrapper>

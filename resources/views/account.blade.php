@@ -4,4 +4,6 @@
     </x-slot:left>
 
     <livewire:account.update-profile />
+
+    <livewire:account.delete-account />
 </x-layouts.app>

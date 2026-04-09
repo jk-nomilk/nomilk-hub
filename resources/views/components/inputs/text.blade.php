@@ -19,9 +19,9 @@
     }
 @endphp
 
-<x-inputs.wrapper :label="$label" :instruction="$instruction" :layout="$layout" :error="$error">
+<x-inputs.wrapper :label="$label" :instruction="$instruction" :layout="$layout" :error="$error" :required="$attributes->has('required')" :name="$attributes->get('name')">
     <div class="relative block group/input">
-        <input {{ $attributes->class($inputClass) }} />
+        <input {{ $attributes->merge(['id' => $attributes->get('name')])->class($inputClass) }} />
         @if ($icon)
             <div class="flex items-center text-content/40 absolute top-0 bottom-0 left-0 ps-4 pointer-events-none">
                 @svg($icon, 'size-4')

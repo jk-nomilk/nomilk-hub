@@ -9,7 +9,7 @@
     <div x-data="{ active: 'unread' }">
         <nav class="flex items-center gap-2 text-sm border-b border-b-zinc-950/10 pl-2 pr-4">
             <ul class="flex relative font-medium text-zinc-500">
-                <div class="anchored/menu-active absolute bottom-0 left-anchor-left right-anchor-right h-0.5 bg-blue-950 mx-4 duration-200"></div>
+                <div class="anchored/menu-active absolute bottom-0 left-anchor-left right-anchor-right h-0.5 bg-red-600 mx-4 duration-200"></div>
                 @foreach($items as $key => $item)
                     <li class="py-3">
                         <a href="#" class="flex px-4 py-2 hover:bg-zinc-100 hover:text-zinc-600 rounded-xl corner-squircle" :class="{ 'anchor/menu-active text-zinc-950': active === '{{ $key }}' }" @click="active = '{{ $key }}'">{{ $item }}</a>

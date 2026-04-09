@@ -4,13 +4,18 @@
     'layout'      => 'stacked',
     'align'       => 'start',
     'error'       => null,
+    'required'    => false,
+    'name'        => null,
 ])
 
 @if ($layout === 'inline')
-    <div class="flex {{ $align === 'center' ? 'items-center' : 'items-start' }} gap-6">
-        <label class="w-full shrink">
+    <div class="flex {{ $align === 'center' ? 'items-center' : 'items-start' }} gap-6 [&:has(+div[style*='none'])]:border-b-0">
+        <label @if($name) for="{{ $name }}" @endif class="w-full shrink">
             @if ($label)
-                <div class="block font-medium text-sm text-zinc-800">{{ $label }}</div>
+                <div class="block font-medium text-sm text-zinc-800">
+                    {{ $label }}
+                    @if ($required)<span class="text-rose-500 ml-0.5">*</span>@endif
+                </div>
             @endif
             @if ($instruction)
                 <p class="text-sm text-zinc-500 mt-0.5">{{ $instruction }}</p>
@@ -28,10 +33,13 @@
 @else
     <div>
         @if ($label)
-            <label class="block font-medium text-sm text-zinc-800 mb-1.5">{{ $label }}</label>
+            <label @if($name) for="{{ $name }}" @endif class="block font-medium text-sm text-zinc-800 mb-1.5">
+                {{ $label }}
+                @if ($required)<span class="text-rose-500 ml-0.5">*</span>@endif
+            </label>
         @endif
         @if ($instruction)
-            <p class="text-sm text-zinc-500 mb-1.5">{{ $instruction }}</p>
+            <p class="text-sm text-zinc-500 mb-3">{{ $instruction }}</p>
         @endif
         {{ $slot }}
         @if ($error)

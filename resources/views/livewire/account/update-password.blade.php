@@ -16,6 +16,8 @@
 
         <x-inputs.password wire:model="passwordConfirmation" label="Confirm Password" name="password_confirmation" autocomplete="new-password" instruction="Re-enter your new password to confirm" layout="inline" />
 
-        <x-form-actions resetAction="$wire.clearForm()" />
+        <x-slot:footer>
+            <x-form-actions resetAction="$wire.clearForm()" />
+        </x-slot:footer>
     </x-form-section>
 </div>

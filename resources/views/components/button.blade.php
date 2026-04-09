@@ -15,13 +15,17 @@
         default => $iconOnly ? 'size-10 text-sm' : 'h-10 text-sm px-5',
     };
 
+    $base = 'border border-border border-b-border-strong bg-surface-raised hover:bg-surface-tint shadow-xs shadow-slate-950/5 dark:shadow-none';
     $variantClass = match ($variant) {
-        'danger' => 'bg-rose-600 hover:bg-rose-700 [:where(&)]:text-white',
-        'success' => 'bg-emerald-600 hover:bg-emerald-700 [:where(&)]:text-white',
-        'primary' => 'bg-content-strong hover:bg-content-strong/80 [:where(&)]:text-surface',
-        'filled' => 'bg-content/10 hover:bg-content/20 [:where(&)]:text-content',
-        'ghost' => 'hover:bg-content/10 [:where(&)]:text-content',
-        default => 'border border-border border-b-border-strong bg-surface-raised hover:bg-surface-tint [:where(&)]:text-content shadow-xs shadow-slate-950/5 dark:shadow-none',
+        'danger'        => 'bg-rose-600 hover:bg-rose-700 [:where(&)]:text-white',
+        'danger-text'   => "$base [:where(&)]:text-rose-600",
+        'success'       => 'bg-emerald-600 hover:bg-emerald-700 [:where(&)]:text-white',
+        'success-text'  => "$base [:where(&)]:text-emerald-600",
+        'primary'       => 'bg-content-strong hover:bg-content-strong/80 [:where(&)]:text-surface',
+        'primary-text'  => "$base [:where(&)]:text-content-strong",
+        'filled'        => 'bg-content/10 hover:bg-content/20 [:where(&)]:text-content',
+        'ghost'         => 'hover:bg-content/10 [:where(&)]:text-content',
+        default         => "$base [:where(&)]:text-content",
     };
 
     $iconSize = match ($size) {

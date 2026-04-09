@@ -21,5 +21,15 @@
                 Security
             </a>
         </li>
+        <li>
+            <a
+                href="{{ route('account.notifications') }}"
+                wire:navigate
+                class="flex items-center gap-x-2 px-3 py-2 rounded-xl corner-squircle {{ request()->routeIs('account.notifications') ? 'bg-zinc-100 text-content' : 'text-content/60 hover:bg-zinc-100 hover:text-content' }}"
+            >
+                <x-heroicon-o-bell class="size-4" />
+                Notifications
+            </a>
+        </li>
     </ul>
 </nav>

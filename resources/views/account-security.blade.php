@@ -4,4 +4,5 @@
     </x-slot:left>
 
     <livewire:account.update-password />
+    <livewire:account.active-sessions />
 </x-layouts.app>

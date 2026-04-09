@@ -1,3 +1,4 @@
+@props(['breadcrumbs' => [], 'centered' => false])
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
 <head>
@@ -18,17 +19,24 @@
 </head>
 
 <body class="grid grid-rows-[auto_1fr] h-screen sbg-background text-content antialiased px-3 pb-3">
-{{--    <div class="flex fixed top-0 left-0 h-1 w-140 bg-emerald-600 rounded-r transition-all -mt-px">--}}
-{{--        <div class="w-30 h-[200%] bg-emerald-600 rounded blur absolute -top-1 -right-2 origin-bottom-right rotate-3 opacity-80"></div>--}}
-{{--    </div>--}}
     <x-sections.header :breadcrumbs="$breadcrumbs ?? []" />
     <main class="bg-zinc-50 border border-zinc-200 rounded-2xl corner-squircle overflow-hidden">
         <div class="h-full overflow-auto p-6">
             <div class="container mx-auto mt-8">
                 <div class="flex gap-12">
-                    <div class="w-72">{{ $left ?? '' }}</div>
-                    <div class="flex-1 mt-12">{{ $slot }}</div>
-                    <div class="w-72"></div>
+                    @if(isset($left))
+                        <div class="w-56 relative">
+                            <div class="sticky top-0 left-0">
+                                {{ $left }}
+                            </div>
+                        </div>
+                    @elseif($centered)
+                        <div class="w-56"></div>
+                    @endisset
+                    <div class="flex-1 mt-12 space-y-6">{{ $slot }}</div>
+                    @if(isset($left) || $centered)
+                        <div class="w-56"></div>
+                    @endif
                 </div>
             </div>
         </div>
