@@ -1,5 +1,5 @@
 <div x-data="{ open: false }" @keydown.escape.window="open = false">
-    <x-form-section heading="Delete Account" description="Permanently delete your account and all associated data.">
+    <x-form-section heading="Delete Account" heading-class="text-rose-600" description="Permanently delete your account and all associated data.">
         <x-form-row description="Once your account is deleted, all data will be permanently removed and cannot be recovered. Please be certain before proceeding.">
             <x-button variant="danger-text" icon="heroicon-o-trash" @click="open = true">Delete Account</x-button>
         </x-form-row>

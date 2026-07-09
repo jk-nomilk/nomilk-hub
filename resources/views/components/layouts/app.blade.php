@@ -21,8 +21,8 @@
 <body class="grid grid-rows-[auto_1fr] h-screen sbg-background text-content antialiased px-3 pb-3">
     <x-sections.header :breadcrumbs="$breadcrumbs ?? []" />
     <main class="bg-zinc-50 border border-zinc-200 rounded-2xl corner-squircle overflow-hidden">
-        <div class="h-full overflow-auto p-6">
-            <div class="container mx-auto mt-8">
+        <div class="h-full overflow-auto px-6 py-18">
+            <div class="container mx-auto">
                 <div class="flex gap-12">
                     @if(isset($left))
                         <div class="w-56 relative">
@@ -33,7 +33,7 @@
                     @elseif($centered)
                         <div class="w-56"></div>
                     @endisset
-                    <div class="flex-1 mt-12 space-y-6">{{ $slot }}</div>
+                    <div class="flex-1 min-w-0 space-y-6">{{ $slot }}</div>
                     @if(isset($left) || $centered)
                         <div class="w-56"></div>
                     @endif

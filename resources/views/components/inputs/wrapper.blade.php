@@ -6,10 +6,11 @@
     'error'       => null,
     'required'    => false,
     'name'        => null,
+    'dashedTop'   => false,
 ])
 
 @if ($layout === 'inline')
-    <div class="flex {{ $align === 'center' ? 'items-center' : 'items-start' }} gap-6 [&:has(+div[style*='none'])]:border-b-0">
+    <div class="flex {{ $align === 'center' ? 'items-center' : 'items-start' }} gap-6 [&:has(+div[style*='none'])]:border-b-0" @if($dashedTop) style="border-top-style: dashed" @endif>
         <label @if($name) for="{{ $name }}" @endif class="w-full shrink">
             @if ($label)
                 <div class="block font-medium text-sm text-zinc-800">

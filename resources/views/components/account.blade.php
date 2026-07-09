@@ -2,24 +2,26 @@
     x-data="{
         name: @js(Auth::user()->name),
         email: @js(Auth::user()->email),
-        avatar: @js(Auth::user()->avatar ? Storage::url(Auth::user()->avatar) : null),
+        avatar: @js(Auth::user()->avatar && Auth::user()->avatar_source === 'upload' ? Storage::url(Auth::user()->avatar) : null),
+        color: @js(Auth::user()->avatar_color ?? 'zinc-600'),
         initial() { return this.name.charAt(0).toUpperCase() }
     }"
     @profile-updated.window="name = $event.detail.name; email = $event.detail.email"
     @avatar-updated.window="avatar = $event.detail.url"
+    @avatar-appearance-updated.window="color = $event.detail.color; if ($event.detail.source !== 'upload') avatar = null"
 >
     <x-dropdown size="lg" align="right">
         <x-slot:trigger>
             <button type="button" class="flex items-center gap-x-2 font-medium hover:bg-zinc-100 p-1 rounded-xl corner-squircle cursor-pointer">
                 <img x-show="avatar" :src="avatar" :alt="name" class="size-6 rounded-xl corner-squircle object-cover">
-                <div x-show="!avatar" class="flex items-center justify-center size-6 bg-green-600 text-white rounded-xl corner-squircle" x-text="initial()"></div>
+                <div x-show="!avatar" class="flex items-center justify-center size-6 text-white rounded-xl corner-squircle" :style="`background-color: var(--color-${color})`" x-text="initial()"></div>
             </button>
         </x-slot:trigger>
         <ul class="font-medium">
             <li class="border-b border-b-zinc-100 mb-1">
                 <div class="flex items-center gap-x-2 px-3 py-2">
                     <img x-show="avatar" :src="avatar" :alt="name" class="size-8 rounded-xl corner-squircle object-cover">
-                    <div x-show="!avatar" class="flex items-center justify-center size-8 bg-green-600 text-white rounded-xl corner-squircle" x-text="initial()"></div>
+                    <div x-show="!avatar" class="flex items-center justify-center size-8 text-white rounded-xl corner-squircle" :style="`background-color: var(--color-${color})`" x-text="initial()"></div>
                     <div class="flex-1">
                         <div x-text="name"></div>
                         <div class="text-xs text-zinc-500" x-text="email"></div>

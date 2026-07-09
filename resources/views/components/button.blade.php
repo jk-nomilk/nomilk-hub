@@ -34,8 +34,8 @@
         default => $iconOnly ? '[:where(&)]:size-5' : '[:where(&)]:size-4',
     };
 
-    $base = 'inline-flex items-center justify-center gap-2 font-medium whitespace-nowrap rounded-xl corner-squircle cursor-pointer disabled:opacity-75 disabled:cursor-default disabled:pointer-events-none';
-    $disabledClass = $disabled ? 'opacity-75 cursor-default pointer-events-none' : '';
+    $base = 'inline-flex items-center justify-center gap-2 font-medium whitespace-nowrap rounded-xl corner-squircle cursor-pointer disabled:opacity-40 disabled:pointer-events-none';
+    $disabledClass = $disabled ? 'opacity-40 pointer-events-none' : '';
     $class = "$base $sizeClass $variantClass $disabledClass";
 @endphp
 

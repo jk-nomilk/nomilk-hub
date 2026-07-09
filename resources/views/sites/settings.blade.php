@@ -1,5 +1,13 @@
 <x-layouts.site>
-    <x-panel heading="Settings">
+    <x-slot:left>
+        <x-site-settings-nav />
+    </x-slot:left>
 
-    </x-panel>
+    <div class="space-y-6">
+        <livewire:sites.update-site-settings :domain="$site" />
+
+        <livewire:sites.update-site-notes :domain="$site" />
+
+        <livewire:sites.delete-site :domain="$site" />
+    </div>
 </x-layouts.site>

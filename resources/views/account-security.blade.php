@@ -1,8 +1,4 @@
-<x-layouts.app>
-    <x-slot:left>
-        <x-account-nav />
-    </x-slot:left>
-
+<x-layouts.account>
     <livewire:account.update-password />
     <livewire:account.active-sessions />
-</x-layouts.app>
+</x-layouts.account>

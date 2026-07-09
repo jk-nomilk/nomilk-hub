@@ -10,24 +10,43 @@
     'search'            => false,
     'searchPlaceholder' => 'Search...',
     'allowNull'         => false,
+    'default'           => null,
 ])
 
 @php
     $anchorName = '--select-' . uniqid();
     $chipsClass = $icon ? '' : 'px-2';
     $defaultClass = $icon ? '' : 'px-5';
+    $useSlot = $slot->isNotEmpty();
+    $normalizedOptions = $useSlot ? [] : collect($options)->map(function ($opt) {
+        if (is_array($opt)) {
+            $iconHtml = isset($opt['icon']) ? svg($opt['icon'], 'size-4 shrink-0')->toHtml() : '';
+            return ['html' => $iconHtml . e($opt['label']), 'label' => $opt['label']];
+        }
+        return ['html' => e($opt), 'label' => $opt];
+    })->toArray();
 @endphp
 
 <x-inputs.wrapper :label="$label" :instruction="$instruction" :layout="$layout" :error="$error" :required="$attributes->has('required')" :name="$attributes->get('name')">
     <div
+        x-modelable="selected"
+        {{ $attributes->whereStartsWith('wire:model') }}
         x-data="{
             open: false,
             multiple: {{ $multiple ? 'true' : 'false' }},
             allowNull: {{ $allowNull ? 'true' : 'false' }},
             search: {{ $search ? 'true' : 'false' }},
             query: '',
-            optionsMap: {{ Js::from($options) }},
-            selected: {{ $multiple ? '[]' : 'null' }},
+            optionsMap: {{ Js::from($normalizedOptions) }},
+            selected: {{ Js::from($default ?? ($multiple ? [] : null)) }},
+            init() {
+                this.$el.querySelectorAll('[data-option-value]').forEach(el => {
+                    this.optionsMap[el.dataset.optionValue] = {
+                        html: el.innerHTML.trim(),
+                        label: el.dataset.optionLabel || el.textContent.trim(),
+                    };
+                });
+            },
             toggle(value) {
                 if (this.multiple) {
                     const i = this.selected.indexOf(value);
@@ -36,6 +55,7 @@
                     this.selected = (this.allowNull && this.selected === value) ? null : value;
                     this.open = false;
                 }
+                this.$nextTick(() => this.$dispatch('select-changed', this.selected));
             },
             isSelected(value) {
                 return this.multiple ? this.selected.includes(value) : this.selected === value;
@@ -43,16 +63,20 @@
             get filteredOptions() {
                 if (!this.search || this.query === '') return Object.entries(this.optionsMap);
                 const q = this.query.toLowerCase();
-                return Object.entries(this.optionsMap).filter(([, label]) => label.toLowerCase().includes(q));
+                return Object.entries(this.optionsMap).filter(([, opt]) => opt.label.toLowerCase().includes(q));
             },
-            get triggerLabel() {
-                if (this.multiple) return null;
-                return this.selected ? (this.optionsMap[this.selected] ?? this.selected) : null;
+            get triggerHtml() {
+                if (this.multiple || !this.selected) return null;
+                return this.optionsMap[this.selected]?.html ?? this.selected;
             },
         }"
         @click.outside="open = false"
         @keydown.escape.window="open = false; query = ''"
     >
+        @if ($useSlot)
+            <div class="hidden" aria-hidden="true">{{ $slot }}</div>
+        @endif
+
         <div class="w-full relative block group/input">
 
             @if ($multiple)
@@ -67,7 +91,7 @@
                 type="button"
                 id="{{ $attributes->get('name') }}"
                 style="anchor-name: {{ $anchorName }}"
-                class="flex flex-wrap items-center gap-1.5 min-h-10 w-full pe-10 py-2 border [:where(&)]:border-border [:where(&)]:border-b-border-strong [:where(&)]:bg-surface-raised text-content text-sm shadow-xs shadow-slate-950/5 rounded-xl corner-squircle cursor-pointer focus:outline-4 focus:outline-emerald-600/15 focus:border-emerald-600 focus:bg-emerald-600/5 {{ $icon ? 'ps-10' : '' }}"
+                class="flex flex-wrap items-center gap-1.5 min-h-10 w-full pe-10 py-2 border [:where(&)]:border-border [:where(&)]:border-b-border-strong [:where(&)]:bg-surface-raised text-left text-content text-sm shadow-xs shadow-slate-950/5 rounded-xl corner-squircle cursor-pointer focus:outline-4 focus:outline-emerald-600/15 focus:border-emerald-600 focus:bg-emerald-600/5 {{ $icon ? 'ps-10' : '' }}"
                 :class="[
                     (multiple && selected.length > 0) ? '{{ $chipsClass }}' : '{{ $defaultClass }}',
                     open ? 'bg-emerald-600/5 outline-4 outline-emerald-600/15 border-emerald-600' : '',
@@ -78,16 +102,15 @@
                     <span
                         x-show="multiple"
                         class="inline-flex items-center gap-1 bg-content/4 border border-border text-content text-xs font-medium rounded-md px-3 py-1.5 shrink-0 cursor-pointer hover:bg-content/8"
-                        x-text="optionsMap[value] ?? value"
+                        x-text="optionsMap[value]?.label ?? value"
                         @click.stop="toggle(value)"
                     ></span>
                 </template>
 
-                <span
-                    x-show="!multiple || selected.length === 0"
-                    x-text="triggerLabel ?? '{{ $placeholder }}'"
-                    :class="triggerLabel ? 'text-content' : 'text-content/40'"
-                ></span>
+                <span x-show="!multiple || selected.length === 0" class="flex items-center gap-2">
+                    <span x-show="!triggerHtml" class="text-content/40">{{ $placeholder }}</span>
+                    <span x-show="triggerHtml" x-html="triggerHtml" class="flex items-center gap-2"></span>
+                </span>
             </button>
 
             @if ($icon)
@@ -140,14 +163,14 @@
                 @endif
 
                 <div class="flex flex-col gap-y-1 max-h-52 overflow-auto p-2">
-                    <template x-for="[value, label] in filteredOptions" :key="value">
+                    <template x-for="[value, opt] in filteredOptions" :key="value">
                         <button
                             type="button"
                             class="w-full font-medium text-sm text-left text-content py-2 px-4 hover:bg-content/5 focus:bg-emerald-600/5 focus:outline-none focus:ring-2 focus:ring-emerald-600/20 rounded-xl corner-squircle cursor-pointer flex items-center justify-between gap-2"
                             :class="{ 'bg-content/5': isSelected(value) }"
                             @click="toggle(value)"
                         >
-                            <span x-text="label"></span>
+                            <span class="flex items-center gap-2" x-html="opt.html"></span>
                             <x-heroicon-m-check class="size-4 text-emerald-600 shrink-0" x-show="isSelected(value)" />
                         </button>
                     </template>

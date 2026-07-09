@@ -1,10 +1,10 @@
-<div class="w-full max-w-sm">
+<div class="w-full max-w-md">
     <div class="mb-8 text-center">
-        <x-logo class="size-8 mx-auto mb-4 text-emerald-600" />
-        <h1 class="text-xl font-semibold text-content">Sign in to your account</h1>
+        <x-logo class="size-14 mx-auto text-emerald-600 rounded-2xl" />
     </div>
 
-    <form wire:submit="login" @keydown.enter.prevent="$wire.login()" class="bg-white border border-zinc-200 rounded-2xl corner-squircle shadow-sm p-6 space-y-4">
+    <x-panel>
+    <form wire:submit="login" @keydown.enter.prevent="$wire.login()" class="space-y-4">
         <x-inputs.text
             wire:model.live="email"
             label="Email"
@@ -33,8 +33,19 @@
             <label for="remember" class="text-sm text-zinc-600 cursor-pointer select-none">Remember me</label>
         </div>
 
-        <x-button type="submit" variant="primary" class="w-full justify-center">
+        <x-button type="submit" variant="success" class="w-full justify-center">
             Sign in
         </x-button>
+
+        <div class="flex items-center gap-3">
+            <div class="flex-1 h-px bg-zinc-200"></div>
+            <span class="text-xs text-zinc-400">Or</span>
+            <div class="flex-1 h-px bg-zinc-200"></div>
+        </div>
+
+        <x-button type="button" variant="primary" icon="heroicon-o-finger-print" class="w-full justify-center">
+            Sign in with passkey
+        </x-button>
     </form>
+    </x-panel>
 </div>

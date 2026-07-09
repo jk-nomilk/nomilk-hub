@@ -1,7 +1,3 @@
-<x-layouts.app>
-    <x-slot:left>
-        <x-account-nav />
-    </x-slot:left>
-
+<x-layouts.account>
     <livewire:account.update-notifications />
-</x-layouts.app>
+</x-layouts.account>

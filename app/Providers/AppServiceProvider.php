@@ -26,6 +26,7 @@ class AppServiceProvider extends ServiceProvider
             ['label' => 'Recipes',     'route' => 'recipes.index', 'icon' => 'heroicon-o-command-line',      'icon_color' => 'violet-600'],
             ['label' => 'Maintenance', 'route' => 'maintenance',   'icon' => 'heroicon-o-wrench-screwdriver', 'icon_color' => 'amber-600'],
             ['label' => 'Customers',   'route' => 'customers',     'icon' => 'heroicon-o-users',             'icon_color' => 'blue-600'],
+            ['label' => 'Accounts',    'route' => 'accounts.index', 'icon' => 'heroicon-o-user-group',        'icon_color' => 'teal-600'],
             ['label' => 'Settings',    'route' => 'settings',      'icon' => 'heroicon-o-cog-6-tooth',       'icon_color' => 'zinc-600'],
         ]);
     }

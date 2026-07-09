@@ -1,18 +1,50 @@
 @php
-    $site = request()->route('site');
+    $siteDomain = request()->route('site');
+    $siteModel = \App\Models\Site::where('domain', $siteDomain)->first();
+    $isWordPress = $siteModel && str_contains($siteModel->type ?? '', 'wordpress') || str_contains($siteModel->type ?? '', 'wp-');
+
     $items = [
-        ['label' => 'Overview',     'route' => 'sites.show'],
-        ['label' => 'Deployments',  'route' => 'sites.deployments'],
-        ['label' => 'Logs',         'route' => 'sites.logs'],
-        ['label' => 'Backups',      'route' => 'sites.backups'],
-        ['label' => 'Domains',      'route' => 'sites.domains'],
-        ['label' => 'Observers',    'route' => 'sites.observers'],
-        ['label' => 'Maintenance',  'route' => 'sites.site-maintenance'],
-        ['label' => 'Settings',     'route' => 'sites.site-settings'],
+        ['label' => 'Overview',     'route' => 'sites.show',          'activePattern' => 'sites.show'],
+        ['label' => 'Server',       'route' => 'sites.server',        'activePattern' => 'sites.server*'],
+        ['label' => 'Deployments',  'route' => 'sites.deployments',   'activePattern' => 'sites.deployments*'],
+        ...($isWordPress ? [['label' => 'WordPress', 'route' => 'sites.wordpress', 'activePattern' => 'sites.wordpress*']] : []),
+        ['label' => 'Monitoring',   'route' => 'sites.monitoring',    'activePattern' => 'sites.monitoring*'],
+        ['label' => 'Backups',      'route' => 'sites.backups',       'activePattern' => 'sites.backups'],
+        ['label' => 'Maintenance',  'route' => 'sites.site-maintenance', 'activePattern' => 'sites.site-maintenance*'],
+        ['label' => 'Settings',     'route' => 'sites.site-settings', 'activePattern' => 'sites.site-settings'],
     ];
-    $active = collect($items)->search(fn ($item) => request()->routeIs($item['route'])) ?? 0;
+    $site = $siteDomain;
+    $active = collect($items)->search(fn ($item) => request()->routeIs($item['activePattern'])) ?? 0;
 @endphp
 
 <x-subnav :items="$items" :active="$active" :routeParam="$site">
-    <x-button icon="si-wordpress">Log In</x-button>
+    <div
+        x-data="{
+            state: 'idle',
+            login() {
+                this.state = 'loading';
+                setTimeout(() => {
+                    this.state = 'idle';
+                    $dispatch('toast', { message: 'Login endpoint is not configured on this site yet.', type: 'error' });
+                }, 1500);
+            }
+        }"
+    >
+        <x-button
+            @click="login()"
+            x-bind:class="state === 'loading' ? 'opacity-60 pointer-events-none' : ''"
+        >
+            <span x-show="state === 'loading'" class="flex items-center gap-1.5">
+                <svg class="animate-spin size-3.5 shrink-0" fill="none" viewBox="0 0 24 24">
+                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"/>
+                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"/>
+                </svg>
+                Logging in…
+            </span>
+            <span x-show="state !== 'loading'" class="flex items-center gap-1.5">
+                @svg('si-wordpress', 'size-3.5')
+                Log In
+            </span>
+        </x-button>
+    </div>
 </x-subnav>

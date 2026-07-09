@@ -35,6 +35,12 @@
     --color-content-strong: var(--color-white);
 }
 
+@layer base {
+    button {
+        cursor: pointer;
+    }
+}
+
 [x-cloak] {
     display: none;
 }

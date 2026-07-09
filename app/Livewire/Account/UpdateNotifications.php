@@ -23,11 +23,12 @@ class UpdateNotifications extends Component
             ],
         ],
         'sites' => [
-            'label' => 'Sites',
-            'description' => 'Get notified when a site goes down or comes back online.',
+            'label' => 'Uptime',
+            'description' => 'Get notified when a site goes down, comes back online, or has an SSL certificate expiring.',
             'events' => [
                 'down' => ['label' => 'Site is down'],
                 'up' => ['label' => 'Site is back online'],
+                'ssl_expiring' => ['label' => 'SSL expiring'],
             ],
         ],
         'backups' => [
@@ -58,24 +59,14 @@ class UpdateNotifications extends Component
         foreach ($this->categories as $category => $config) {
             foreach ($config['events'] as $event => $eventConfig) {
                 foreach ($this->channels as $channel) {
-                    $this->preferences[$category][$event][$channel] = (bool) ($saved[$category][$event][$channel] ?? false);
+                    $this->preferences[$category][$event][$channel] = (bool) ($saved[$category][$event][$channel] ?? $channel === 'in_app');
                 }
             }
         }
     }
 
-    public function toggle(string $category, string $event, string $channel): void
+    public function updatedPreferences(): void
     {
-        if (
-            ! isset($this->categories[$category]) ||
-            ! isset($this->categories[$category]['events'][$event]) ||
-            ! in_array($channel, $this->channels)
-        ) {
-            return;
-        }
-
-        $this->preferences[$category][$event][$channel] = ! $this->preferences[$category][$event][$channel];
-
         Auth::user()->update(['notification_preferences' => $this->preferences]);
 
         $this->dispatch('toast', message: 'Notification preferences saved.');
