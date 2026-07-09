@@ -20,7 +20,7 @@ class SiteSeeder extends Seeder
 
         $sites = [
             ['domain' => 'fredslund.dk',     'color' => 'sky-600',    'status' => 'active',    'php_version' => '8.3', 'deployed_at' => now()->subMinutes(2), 'customer' => 'mikkel@fredslund.dk'],
-            ['domain' => 'pley.gg',          'color' => 'orange-600', 'status' => 'deploying', 'php_version' => '8.2', 'deployed_at' => now(),                'customer' => 'sofie@pley.gg'],
+            ['domain' => 'pley.gg',          'color' => 'orange-600', 'status' => 'active',    'php_version' => '8.2', 'deployed_at' => now(),                'customer' => 'sofie@pley.gg'],
             ['domain' => 'my-site.dev',      'color' => 'lime-600',   'status' => 'active',    'php_version' => '8.3', 'deployed_at' => now()->subHour(),    'customer' => null],
             ['domain' => 'awesome-site.dk',  'color' => 'purple-600', 'status' => 'error',     'php_version' => '8.1', 'deployed_at' => now()->subDays(3),   'customer' => null],
             ['domain' => 'devhub.io',        'color' => 'rose-600',   'status' => 'active',    'php_version' => '8.3', 'deployed_at' => now()->subMinutes(5), 'customer' => 'anders@devhub.io'],

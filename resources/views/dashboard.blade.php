@@ -2,7 +2,5 @@
     @push('subnav')
         <x-subnavs.top-level />
     @endpush
-    <x-panel>
-        Tester
-    </x-panel>
+    <livewire:dashboard />
 </x-layouts.app>
