@@ -1,4 +1,4 @@
-<div x-data="{ dirty: false }">
+<div x-data="trackDirty()">
     <x-form-section heading="Appearance" description="Customise how this site appears in the hub and extension.">
 
         <div>

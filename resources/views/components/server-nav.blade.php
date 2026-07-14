@@ -4,15 +4,17 @@
     $isBedrock = $siteModel && str_contains($siteModel->type ?? '', 'bedrock');
 
     $navItems = [
-        ['label' => 'General',  'icon' => 'heroicon-o-server',       'route' => 'sites.server',        'pattern' => 'sites.server'],
-        ['label' => 'Workers',  'icon' => 'heroicon-o-cpu-chip',     'route' => 'sites.server-workers', 'pattern' => 'sites.server-workers'],
-        ['label' => 'Database', 'icon' => 'heroicon-o-circle-stack', 'route' => 'sites.database',       'pattern' => 'sites.database'],
+        ['label' => 'Overview',  'icon' => 'heroicon-o-server',           'route' => 'sites.server',          'pattern' => 'sites.server'],
+        ['label' => 'Workers',   'icon' => 'heroicon-o-cpu-chip',         'route' => 'sites.server-workers',  'pattern' => 'sites.server-workers'],
+        ['label' => 'PHP',       'icon' => 'heroicon-o-code-bracket',     'route' => 'sites.server-php',      'pattern' => 'sites.server-php'],
+        ['label' => 'Database',  'icon' => 'heroicon-o-circle-stack',     'route' => 'sites.server-database', 'pattern' => 'sites.server-database'],
+        ['label' => 'Domains',   'icon' => 'heroicon-o-globe-alt',        'route' => 'sites.server-domains',  'pattern' => 'sites.server-domains'],
         ...($isBedrock ? [['label' => 'Env', 'icon' => 'heroicon-o-code-bracket', 'route' => 'sites.env', 'pattern' => 'sites.env']] : []),
-        ['label' => 'Domains',  'icon' => 'heroicon-o-globe-alt',    'route' => 'sites.domains',        'pattern' => 'sites.domains'],
     ];
 @endphp
 
 <h1 class="font-semibold text-xl mb-6">Server</h1>
+
 <nav>
     <ul class="space-y-0.5 text-sm font-medium">
         @foreach ($navItems as $item)

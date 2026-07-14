@@ -17,6 +17,8 @@ class Site extends Model
 
     protected $fillable = [
         'user_id',
+        'customer_id',
+        'plan_id',
         'name',
         'domain',
         'color',
@@ -41,6 +43,8 @@ class Site extends Model
         'auto_update_mu_plugins',
         'auto_update_themes',
         'auto_update_schedule',
+        'protected',
+        'launched_at',
     ];
 
     protected function casts(): array
@@ -52,7 +56,9 @@ class Site extends Model
             'auto_update_plugins' => 'boolean',
             'auto_update_mu_plugins' => 'boolean',
             'auto_update_themes' => 'boolean',
+            'protected' => 'boolean',
             'deployed_at' => 'datetime',
+            'launched_at' => 'datetime',
             'database_password' => 'encrypted',
             'env_variables' => 'array',
         ];
@@ -61,6 +67,16 @@ class Site extends Model
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
+    }
+
+    public function customer(): BelongsTo
+    {
+        return $this->belongsTo(Customer::class);
+    }
+
+    public function plan(): BelongsTo
+    {
+        return $this->belongsTo(Plan::class);
     }
 
     public function updateRuns(): HasMany

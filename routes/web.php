@@ -2,6 +2,7 @@
 
 use App\Models\Site;
 use App\Models\SiteUpdateRun;
+use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -19,7 +20,8 @@ Route::middleware('auth')->group(function () {
     Route::prefix('/sites/{site}')->name('sites.')->group(function () {
         Route::get('/', fn (string $site) => view('sites.show', compact('site')))->name('show');
         Route::get('/server', fn (string $site) => view('sites.server', compact('site')))->name('server');
-        Route::get('/database', fn (string $site) => view('sites.database', compact('site')))->name('database');
+        Route::get('/server/php', fn (string $site) => view('sites.server-php', compact('site')))->name('server-php');
+        Route::get('/server/database', fn (string $site) => view('sites.database', compact('site')))->name('server-database');
         Route::get('/env', fn (string $site) => view('sites.env', compact('site')))->name('env');
         Route::get('/server/workers', fn (string $site) => view('sites.server-workers', compact('site')))->name('server-workers');
         Route::get('/wordpress', fn (string $site) => view('sites.wordpress', compact('site')))->name('wordpress');
@@ -31,7 +33,7 @@ Route::middleware('auth')->group(function () {
         Route::get('/monitoring/observers', fn (string $site) => view('sites.observers', compact('site')))->name('monitoring-observers');
         Route::get('/logs', fn (string $site) => redirect()->route('sites.monitoring', $site));
         Route::get('/backups', fn (string $site) => view('sites.backups', compact('site')))->name('backups');
-        Route::get('/domains', fn (string $site) => view('sites.domains', compact('site')))->name('domains');
+        Route::get('/server/domains', fn (string $site) => view('sites.domains', compact('site')))->name('server-domains');
         Route::get('/observers', fn (string $site) => redirect()->route('sites.monitoring-observers', $site));
         Route::get('/maintenance', function (string $site) {
             $siteModel = Site::where('domain', $site)->firstOrFail();
@@ -48,6 +50,7 @@ Route::middleware('auth')->group(function () {
             return view('sites.maintenance-run', compact('site', 'siteModel', 'run', 'logs'));
         })->name('site-maintenance-run');
         Route::get('/settings', fn (string $site) => view('sites.settings', compact('site')))->name('site-settings');
+        Route::get('/settings/notes', fn (string $site) => view('sites.notes', compact('site')))->name('site-notes');
     });
 
     Route::get('/recipes', function () {
@@ -62,9 +65,25 @@ Route::middleware('auth')->group(function () {
         return view('customers');
     })->name('customers');
 
+    Route::get('/plans', function () {
+        return view('plans');
+    })->name('plans');
+
     Route::get('/accounts', function () {
         return view('accounts.index');
     })->name('accounts.index');
+
+    Route::get('/accounts/create', function () {
+        return view('accounts.create');
+    })->name('accounts.create');
+
+    Route::get('/accounts/{account}', function (User $account) {
+        if ($account->is(auth()->user())) {
+            return redirect()->route('account');
+        }
+
+        return view('accounts.show', compact('account'));
+    })->name('accounts.show');
 
     Route::get('/settings', function () {
         return view('settings');

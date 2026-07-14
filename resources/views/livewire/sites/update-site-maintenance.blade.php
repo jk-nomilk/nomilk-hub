@@ -1,5 +1,5 @@
 <div
-    x-data="{ enabled: @js($autoUpdate), dirty: false, schedule: @js($autoUpdateSchedule) }"
+    x-data="trackDirty({ enabled: @js($autoUpdate), schedule: @js($autoUpdateSchedule) })"
     x-init="$wire.$watch('autoUpdate', v => enabled = v)"
     @change.capture="dirty = true"
     @select-changed.capture="schedule = $event.detail; dirty = true"

@@ -40,8 +40,7 @@
     </div>
 
     {{-- Sites list --}}
-    <div class="bg-white border border-zinc-200 rounded-2xl corner-squircle overflow-hidden">
-        <table class="w-full text-sm">
+    <x-table>
             <thead>
                 <tr class="border-b border-zinc-200 text-zinc-500 font-medium">
                     <th class="text-left px-6 py-4 w-px"></th>
@@ -138,8 +137,7 @@
                     </tr>
                 @endforelse
             </tbody>
-        </table>
-    </div>
+    </x-table>
 
     {{-- Pagination --}}
     @if ($sites->hasPages())

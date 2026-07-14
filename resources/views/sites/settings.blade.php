@@ -6,8 +6,6 @@
     <div class="space-y-6">
         <livewire:sites.update-site-settings :domain="$site" />
 
-        <livewire:sites.update-site-notes :domain="$site" />
-
-        <livewire:sites.delete-site :domain="$site" />
+<livewire:sites.delete-site :domain="$site" />
     </div>
 </x-layouts.site>

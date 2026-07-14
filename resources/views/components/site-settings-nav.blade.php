@@ -3,6 +3,7 @@
 
     $navItems = [
         ['label' => 'General', 'icon' => 'heroicon-o-adjustments-horizontal', 'route' => 'sites.site-settings', 'pattern' => 'sites.site-settings'],
+        ['label' => 'Notes',   'icon' => 'heroicon-o-document-text',          'route' => 'sites.site-notes',    'pattern' => 'sites.site-notes'],
     ];
 @endphp
 

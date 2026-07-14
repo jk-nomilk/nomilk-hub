@@ -3,6 +3,7 @@
     'icon'         => null,
     'instruction'  => null,
     'iconTrailing' => null,
+    'suffix'       => null,
     'layout'       => 'stacked',
     'error'        => null,
 ])
@@ -14,13 +15,13 @@
     if ($icon) {
         $inputClass .= " ps-10";
     }
-    if ($iconTrailing) {
+    if ($iconTrailing || $suffix) {
         $inputClass .= " pe-10";
     }
 @endphp
 
 <x-inputs.wrapper :label="$label" :instruction="$instruction" :layout="$layout" :error="$error" :required="$attributes->has('required')" :name="$attributes->get('name')">
-    <div class="relative block group/input">
+    <div class="relative block group/input w-full">
         <input {{ $attributes->merge(['id' => $attributes->get('name')])->class($inputClass) }} />
         @if ($icon)
             <div class="flex items-center text-content/40 absolute top-0 bottom-0 left-0 ps-4 pointer-events-none">
@@ -30,6 +31,10 @@
         @if ($iconTrailing)
             <div class="flex items-center text-content/40 absolute top-0 bottom-0 right-0 pe-4 pointer-events-none">
                 @svg($iconTrailing, 'size-4')
+            </div>
+        @elseif ($suffix)
+            <div class="flex items-center text-content/40 text-sm absolute top-0 bottom-0 right-0 pe-4 pointer-events-none">
+                {{ $suffix }}
             </div>
         @endif
     </div>

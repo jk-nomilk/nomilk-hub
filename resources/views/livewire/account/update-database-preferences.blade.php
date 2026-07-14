@@ -1,4 +1,4 @@
-<div x-data="{ dirty: false }">
+<div x-data="trackDirty()">
     <x-form-section heading="Database" description="Configure how you connect to site databases.">
 
         @if (count($installedGuis) > 0)

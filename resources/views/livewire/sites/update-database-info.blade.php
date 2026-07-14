@@ -3,7 +3,7 @@
         dirty: false,
         showPassword: false,
         check() {
-            const fields = ['database_name', 'database_user', 'database_host', 'database_password'];
+            const fields = ['database_name', 'database_user', 'database_host', 'database_prefix', 'database_password'];
             const changed = fields.some(name => {
                 const el = this.$el.querySelector(`[name=${name}]`);
                 return el && el.value !== el.dataset.saved;
@@ -46,30 +46,35 @@
             :error="$errors->first('databaseHost')"
         />
 
+        <x-inputs.text
+            wire:model="databasePrefix"
+            label="Table Prefix"
+            name="database_prefix"
+            layout="inline"
+            placeholder="wp_"
+            instruction="The prefix used for all WordPress tables."
+            :data-saved="$databasePrefix"
+            :error="$errors->first('databasePrefix')"
+        />
+
         <x-inputs.wrapper label="Password" layout="inline" instruction="Stored encrypted.">
-            <div class="flex items-center justify-end gap-2">
-                <div class="relative">
-                    <input
-                        wire:model="databasePassword"
-                        name="database_password"
-                        data-saved="{{ $databasePassword }}"
-                        :type="showPassword ? 'text' : 'password'"
-                        class="w-full border border-zinc-300 rounded-xl corner-squircle px-3 py-2 text-sm outline-none focus:border-zinc-400 font-mono"
-                        autocomplete="new-password"
-                    />
-                </div>
+            <div class="relative block group/input w-full">
+                <input
+                    wire:model="databasePassword"
+                    name="database_password"
+                    data-saved="{{ $databasePassword }}"
+                    :type="showPassword ? 'text' : 'password'"
+                    autocomplete="new-password"
+                    class="h-10 w-full px-5 pe-10 border border-border border-b-border-strong bg-surface-raised text-content placeholder:text-content/40 text-sm shadow-xs shadow-slate-950/5 rounded-xl corner-squircle focus-within:outline-4 focus-within:bg-emerald-600/5 focus-within:outline-emerald-600/15 focus-within:border-emerald-600"
+                />
                 <button
                     type="button"
                     @click="showPassword = !showPassword"
-                    class="text-zinc-400 hover:text-zinc-600 transition-colors"
                     :title="showPassword ? 'Hide password' : 'Show password'"
+                    class="flex items-center text-content/40 hover:text-content/70 transition-colors absolute top-0 bottom-0 right-0 pe-4"
                 >
-                    <template x-if="showPassword">
-                        <x-heroicon-o-eye-slash class="size-4" />
-                    </template>
-                    <template x-if="!showPassword">
-                        <x-heroicon-o-eye class="size-4" />
-                    </template>
+                    <template x-if="showPassword">@svg('heroicon-o-eye-slash', 'size-4')</template>
+                    <template x-if="!showPassword">@svg('heroicon-o-eye', 'size-4')</template>
                 </button>
             </div>
         </x-inputs.wrapper>

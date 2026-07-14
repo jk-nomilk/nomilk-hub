@@ -1,4 +1,4 @@
-<div x-data="{ dirty: false, saved: @js($notes), check() { this.dirty = this.$el.querySelector('textarea').value !== this.saved; } }"
+<div x-data="{ dirty: false, saved: @js(\$notes), check() { this.dirty = this.\$el.querySelector('textarea').value !== this.saved; } }"
     @input.capture="check()"
     @toast.window="saved = $el.querySelector('textarea').value; dirty = false"
 >

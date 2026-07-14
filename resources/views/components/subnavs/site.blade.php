@@ -14,10 +14,13 @@
         ['label' => 'Settings',     'route' => 'sites.site-settings', 'activePattern' => 'sites.site-settings'],
     ];
     $site = $siteDomain;
-    $active = collect($items)->search(fn ($item) => request()->routeIs($item['activePattern'])) ?? 0;
+    $active = collect($items)->search(fn ($item) => request()->routeIs($item['activePattern'])) ?: 0;
 @endphp
 
 <x-subnav :items="$items" :active="$active" :routeParam="$site">
+    <div class="flex items-center gap-2">
+        <livewire:sites.toggle-protected :domain="$siteDomain" />
+
     <div
         x-data="{
             state: 'idle',
@@ -43,8 +46,10 @@
             </span>
             <span x-show="state !== 'loading'" class="flex items-center gap-1.5">
                 @svg('si-wordpress', 'size-3.5')
-                Log In
+                WP Admin
             </span>
         </x-button>
+    </div>
+        <x-button href="https://{{ $siteDomain }}" target="_blank" icon="heroicon-o-arrow-top-right-on-square">Visit</x-button>
     </div>
 </x-subnav>

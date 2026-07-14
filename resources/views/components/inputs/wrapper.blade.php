@@ -32,7 +32,7 @@
         </div>
     </div>
 @else
-    <div>
+    <div class="w-full">
         @if ($label)
             <label @if($name) for="{{ $name }}" @endif class="block font-medium text-sm text-zinc-800 mb-1.5">
                 {{ $label }}

@@ -31,6 +31,7 @@
     <div
         x-modelable="selected"
         {{ $attributes->whereStartsWith('wire:model') }}
+        class="w-full"
         x-data="{
             open: false,
             multiple: {{ $multiple ? 'true' : 'false' }},
